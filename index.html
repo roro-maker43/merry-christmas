@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아이게림 님께</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#123a2c;--paper:#fffaf2;--ink:#2a2420;--red:#d6453b;--snow:#ffffff;--muted:#6b5f57}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--snow);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;display:grid;place-items:center;min-height:100vh;padding:24px 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-10px;width:8px;height:8px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(30px)}}
+main{position:relative;width:min(100%,420px);text-align:center}
+h1{font-family:Gaegu,cursive;font-weight:700;font-size:40px;line-height:1.05;margin:0 0 6px}
+.sub{margin:0 0 22px;color:#cfe3d6;font-size:15px}
+.env{display:block;width:100%;aspect-ratio:4/3;border:0;padding:0;background:none;cursor:pointer;position:relative}
+.env:focus-visible{outline:3px solid #ffd36b;outline-offset:6px;border-radius:12px}
+.env svg{width:100%;height:100%;display:block;filter:drop-shadow(0 14px 24px rgba(0,0,0,.35))}
+.tap{display:inline-block;margin-top:16px;font-family:Gaegu,cursive;font-size:26px;font-weight:700;color:#ffd36b;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.card{display:none;background:var(--paper);color:var(--ink);border-radius:18px;padding:30px 24px 26px;box-shadow:0 18px 40px rgba(0,0,0,.35);border:2px solid var(--red);text-align:center;animation:open .7s ease-out}
+.card.on{display:block}
+@keyframes open{from{opacity:0;transform:translateY(24px) scale(.94)}}
+.card h2{font-family:Gaegu,cursive;font-size:36px;line-height:1.05;margin:0 0 4px;color:var(--red)}
+.to{font-family:Gaegu,cursive;font-size:22px;margin:0 0 18px;color:var(--muted)}
+.ko{font-family:Gaegu,cursive;font-weight:700;font-size:25px;line-height:1.35;margin:0}
+.ko span{display:block}
+.sign{font-family:Gaegu,cursive;font-weight:700;font-size:24px;color:var(--red);margin:18px 0 0}
+details{margin-top:20px;text-align:left;border-top:1px dashed #cdbfb2;padding-top:14px}
+summary{cursor:pointer;font-weight:600;color:var(--muted);min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px}
+details p{margin:8px 0 0;font-size:16px;line-height:1.55}
+.ru{font-style:italic}
+.hidden{display:none}
+</style>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<main>
+  <section id="closed">
+    <h1>아이게림 님께 ♡</h1>
+    <p class="sub">Для Айгерим — письмо от тайного ангела</p>
+    <button class="env" id="env" type="button" aria-label="편지를 열기 — открыть письмо">
+      <svg viewBox="0 0 400 300" aria-hidden="true">
+        <rect x="10" y="40" width="380" height="250" rx="16" fill="#fffaf2"/>
+        <path d="M10 56 L200 190 L390 56" fill="none" stroke="#e3d6c8" stroke-width="3"/>
+        <path d="M10 280 L160 160 M390 280 L240 160" stroke="#e3d6c8" stroke-width="3"/>
+        <path d="M26 40 H374 Q390 40 382 52 L208 176 Q200 182 192 176 L18 52 Q10 40 26 40 Z" fill="#f3e9dc"/>
+        <circle cx="200" cy="170" r="30" fill="#d6453b"/>
+        <path d="M200 186 s-14-9-14-19c0-6 5-10 9-10 2.5 0 4 1.3 5 3 1-1.7 2.5-3 5-3 4 0 9 4 9 10 0 10-14 19-14 19z" fill="#fffaf2"/>
+        <path d="M300 230 l8 14 M308 230 l-8 14 M296 237 h16" stroke="#9db8a8" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M80 240 l8 14 M88 240 l-8 14 M76 247 h16" stroke="#9db8a8" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <span class="tap">열어 보세요!</span>
+  </section>
+
+  <article class="card" id="card">
+    <h2>메리 크리스마스!</h2>
+    <p class="to">아이게림 님께</p>
+    <p class="ko">
+      <span>아이게림 님은</span>
+      <span>항상 밝고 친절해요.</span>
+      <span style="margin-top:12px">새해 복 많이 받으세요!</span>
+      <span>꿈이 꼭 이루어지길 바라요.</span>
+      <span style="margin-top:12px">한국어 공부 화이팅!</span>
+    </p>
+    <p class="sign">— 비밀 천사 ♡</p>
+    <details>
+      <summary>Перевод на русский</summary>
+      <p class="ru">С Рождеством, Айгерим!<br>Ты всегда светлая и добрая.<br>С Новым годом! Пусть твои мечты обязательно сбудутся.<br>Удачи в изучении корейского!<br>— Твой тайный ангел ♡</p>
+    </details>
+  </article>
+</main>
+<script>
+{
+  const snow = document.getElementById('snow');
+  snow.innerHTML = Array.from({length: 28}, () => {
+    const s = 4 + Math.random() * 6;
+    return `<i style="left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${6+Math.random()*8}s;animation-delay:-${Math.random()*10}s"></i>`;
+  }).join('');
+  const open = () => {
+    document.getElementById('closed').classList.add('hidden');
+    document.getElementById('card').classList.add('on');
+  };
+  document.getElementById('env').addEventListener('click', open);
+}
+</script>
+</body>
+</html>
