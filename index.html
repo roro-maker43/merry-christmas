@@ -38,7 +38,8 @@ h1{font-family:Caveat,cursive;font-weight:700;font-size:50px;line-height:1.05;ma
 .gift{margin:20px 0 16px;background:#ffe9b0;border:2px dashed var(--orange);border-radius:16px;padding:16px 18px;text-align:center}
 .gift h3{margin:0 0 6px;font-size:18px;color:var(--deep)}
 .gift p{margin:0}
-.code{display:inline-block;margin:10px 0 6px;padding:6px 18px;border-radius:999px;background:var(--orange);color:#fff;font-family:Gaegu,cursive;font-size:30px;line-height:1.2}
+.say{font-size:14px;color:#6b3d12;margin:0 0 8px!important;line-height:1.45}
+.code{display:inline-block;word-break:keep-all;margin:10px 0 8px;padding:8px 18px;border-radius:18px;background:var(--orange);color:#fff;font-family:Caveat,cursive;font-weight:700;font-size:30px;line-height:1.15}
 .sign{font-family:Caveat,cursive;font-size:32px;font-weight:700;color:var(--deep);text-align:right;margin:14px 0 0}
 .ps{font-size:15px;color:#6b4a2e;margin:6px 0 0;text-align:right}
 .hidden{display:none}
@@ -77,6 +78,33 @@ body{padding-top:96px}
 @keyframes up{to{transform:translateY(-40px);opacity:0}}
 .win{position:absolute;inset:0;display:grid;place-items:center;padding:20px;font-family:Caveat,cursive;font-size:34px;line-height:1.1;color:var(--deep)}
 .gift.show{display:block;animation:open .7s ease-out}
+.hud{display:flex;justify-content:space-between;gap:6px;margin:0 0 10px;font-weight:700;font-size:15px;color:var(--deep)}
+.hud span{background:#ffe9b0;border-radius:999px;padding:3px 10px}
+.hud #time.low{background:#c4500a;color:#fff}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;perspective:700px}
+.board.off{pointer-events:none;opacity:.6}
+.c{position:relative;aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer;transform-style:preserve-3d;transition:transform .35s;min-height:44px}
+.c.open,.c.done{transform:rotateY(180deg)}
+.c:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:12px}
+.c .f,.c .b{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center}
+.c .b{background:var(--orange);box-shadow:inset 0 0 0 3px #ffd36b}
+.c .b svg{width:46%;height:46%}
+.c .f{background:#fff;transform:rotateY(180deg);box-shadow:inset 0 0 0 3px var(--orange)}
+.c .f svg{width:68%;height:68%}
+.c.done .f{background:#fff3c4;box-shadow:inset 0 0 0 3px #2e9e5b}
+.c.bad .f{animation:shk .35s}
+.start{display:block;margin:14px auto 0;min-width:220px;height:54px;border:0;border-radius:999px;background:var(--orange);color:#fff;font:700 20px Nunito,sans-serif;cursor:pointer;box-shadow:0 6px 0 var(--deep)}
+.start.hidden{display:none}
+.start:active{transform:translateY(3px);box-shadow:0 3px 0 var(--deep)}
+.start:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.reward{margin:18px 0 6px;text-align:center;background:linear-gradient(#fff3c4,#ffe08a);border:3px solid #e8650a;border-radius:20px;padding:18px 16px}
+.reward.show{display:block;animation:open .8s ease-out}
+.medal{width:110px;height:auto;display:block;margin:0 auto 4px;animation:pulse 1.6s ease-in-out infinite}
+.rt{margin:0;font-family:Caveat,cursive;font-size:38px;line-height:1.05;color:var(--deep)}
+.rn{margin:0 0 6px;font-family:Caveat,cursive;font-size:32px;color:var(--ink)}
+.rs{margin:0 0 8px;font-weight:700;color:#6b3d12}
+.burst{position:fixed;top:40%;left:50%;width:10px;height:14px;border-radius:2px;z-index:5;pointer-events:none;animation:boom 1.6s ease-out forwards}
+@keyframes boom{to{transform:translate(var(--x),var(--y)) rotate(720deg);opacity:0}}
 </style>
 <div class="sky" id="sky" aria-hidden="true"></div>
 <div class="garland" id="garland" aria-hidden="true"></div>
@@ -117,25 +145,32 @@ body{padding-top:96px}
     <svg class="cs" style="right:-12px;bottom:-12px;animation-delay:-.5s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
     <div class="ribbon" id="ribbon" aria-hidden="true"></div>
     <h2>С наступающим, Айгерим!</h2>
-    <p>Вот и подошла к концу наша неделя тайного Санты. Надеюсь, тебе понравились загадки, квест, пазл и все маленькие сюрпризы. Мне было очень приятно придумывать их для тебя.</p>
+    <p>Вот и закончилась первая неделя нашей Ангел-пати! Надеюсь, тебе понравились загадки, квест, пазл и все маленькие сюрпризы. Мне было очень приятно придумывать их для тебя.</p>
+    <p>И это ещё не всё: впереди новая неделя, а значит, и новые сюрпризы. Не теряй бдительность!</p>
     <p>Ты как маленькое солнышко: стоит тебе улыбнуться, и даже в самый холодный зимний день становится теплее и светлее. С тобой легко и весело, и без твоего света наш курс был бы совсем другим.</p>
     <p>Поэтому и подарки у тебя солнечного цвета, под стать тебе ☀</p>
     <p>Пусть новый год принесёт тебе много радости, удачи и сил, а корейский даётся всё легче!</p>
 
     <div class="game" id="game">
-      <h3>Мини-игра: поймай солнышки!</h3>
-      <p id="gmsg">Чтобы узнать, как получить подарки, набери <b>15 очков за 30 секунд</b>. Солнышко +1, подарок +2 (он падает быстрее!), а тучки не трогай: −2.</p>
-      <div class="field" id="field">
-        <div class="time" id="time">30 с</div>
-        <div class="score" id="score" aria-live="polite">0 / 15</div>
-        <button class="play" id="play" type="button">Играть!</button>
-      </div>
+      <h3>Испытание: найди пары!</h3>
+      <p id="gmsg">Подарки достаются только самым внимательным. Открой все <b>8 пар</b> карточек за <b>30 секунд</b>. В начале у тебя будет всего <b>1 секунда</b>, чтобы запомнить, где что лежит!</p>
+      <div class="hud"><span id="time">30 с</span><span id="pairs">Пары: 0 / 8</span><span id="moves">Ходы: 0</span></div>
+      <div class="board" id="board"></div>
+      <button class="start" id="start" type="button">Начать испытание</button>
+    </div>
+
+    <div class="reward hidden" id="reward" aria-live="polite">
+      <svg class="medal" viewBox="0 0 120 150" aria-hidden="true"><path d="M38 0h18l10 40H48zM64 0h18L72 40H54z" fill="#c4500a"/><circle cx="60" cy="92" r="46" fill="#ffd23f" stroke="#e8650a" stroke-width="6"/><circle cx="60" cy="92" r="34" fill="#fff3c4" stroke="#f07b12" stroke-width="3"/><g stroke="#f07b12" stroke-width="4" stroke-linecap="round"><path d="M60 66v8M60 110v8M34 92h8M78 92h8M42 74l6 6M72 104l6 6M78 74l-6 6M48 104l-6 6"/></g><circle cx="60" cy="92" r="11" fill="#f07b12"/></svg>
+      <p class="rt">Солнечный чемпион</p>
+      <p class="rn">Айгерим</p>
+      <p class="rs" id="rstats"></p>
+      <p>Ты прошла испытание, и подарки по праву твои!</p>
     </div>
 
     <div class="gift hidden" id="gift">
       <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2" fill="#f07b12"/><rect x="2" y="6" width="20" height="4" rx="1.5" fill="#c4500a"/><path d="M12 6v15" stroke="#ffe08a" stroke-width="2.5"/><path d="M12 6c-2-4-7-4-6-1s6 1 6 1zm0 0c2-4 7-4 6-1s-6 1-6 1z" fill="#c4500a"/></svg>Как получить подарки<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2" fill="#f07b12"/><rect x="2" y="6" width="20" height="4" rx="1.5" fill="#c4500a"/><path d="M12 6v15" stroke="#ffe08a" stroke-width="2.5"/><path d="M12 6c-2-4-7-4-6-1s6 1 6 1zm0 0c2-4 7-4 6-1s-6 1-6 1z" fill="#c4500a"/></svg></h3>
       <p>Подойди к <b>Бегимай</b> и скажи ей кодовую фразу:</p>
-      <span class="code">메리 크리스마스!</span>
+      <span class="code">«Я милая картошечка, отдайте мои подарки!»</span>
       <p>Она отдаст тебе твои подарки.</p>
     </div>
 
@@ -172,126 +207,122 @@ body{padding-top:96px}
     window.scrollTo(0, 0);
   });
 
-  // Мини-игра «Поймай солнышки» — сложная версия
-  const GOAL = 15, TIME = 30;
-  const field = document.getElementById('field');
-  const scoreEl = document.getElementById('score');
-  const timeEl = document.getElementById('time');
-  const msg = document.getElementById('gmsg');
-  const sunIcon = '<svg viewBox="0 0 24 24"><g stroke="#e8650a" stroke-width="2" stroke-linecap="round"><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M19.8 4.2l-2.1 2.1M6.3 17.7l-2.1 2.1"/></g><circle cx="12" cy="12" r="5.5" fill="#fff3c4" stroke="#e8650a" stroke-width="1.8"/></svg>';
-  const boxIcon = '<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2" fill="#f07b12"/><rect x="2" y="6" width="20" height="4" rx="1.5" fill="#c4500a"/><path d="M12 6v15" stroke="#ffe08a" stroke-width="2.5"/><path d="M12 6c-2-4-7-4-6-1s6 1 6 1zm0 0c2-4 7-4 6-1s-6 1-6 1z" fill="#c4500a"/></svg>';
-  const cloudIcon = '<svg viewBox="0 0 24 24"><path d="M7 19h11a4.5 4.5 0 0 0 .6-9 6 6 0 0 0-11.4 1.4A3.8 3.8 0 0 0 7 19z" fill="#7d8a99" stroke="#4f5b69" stroke-width="1.4"/><path d="M9 21l-1 2M13 21l-1 2M17 21l-1 2" stroke="#4f5b69" stroke-width="1.6" stroke-linecap="round"/></svg>';
-  const KINDS = {
-    sun:   { icon: sunIcon,   pts: 1,  label: 'Солнышко, плюс 1' },
-    box:   { icon: boxIcon,   pts: 2,  label: 'Подарок, плюс 2' },
-    cloud: { icon: cloudIcon, pts: -2, label: 'Тучка, минус 2' }
+  // Испытание «Найди пары»
+  const TIME = 30, PAIRS = 8, PEEK = 1000;
+  const I = {
+    sun: '<svg viewBox="0 0 24 24"><g stroke="#e8650a" stroke-width="2" stroke-linecap="round"><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M19.8 4.2l-2.1 2.1M6.3 17.7l-2.1 2.1"/></g><circle cx="12" cy="12" r="5.5" fill="#ffd23f" stroke="#e8650a" stroke-width="1.8"/></svg>',
+    gift: '<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2" fill="#f07b12"/><rect x="2" y="6" width="20" height="4" rx="1.5" fill="#c4500a"/><path d="M12 6v15" stroke="#ffe08a" stroke-width="2.5"/><path d="M12 6c-2-4-7-4-6-1s6 1 6 1zm0 0c2-4 7-4 6-1s-6 1-6 1z" fill="#c4500a"/></svg>',
+    star: '<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#ffc933" stroke="#c4500a" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+    snow: '<svg viewBox="0 0 24 24"><g stroke="#3d8fd1" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5"/></g></svg>',
+    ball: '<svg viewBox="0 0 24 24"><rect x="10" y="2" width="4" height="4" rx="1" fill="#8a4a12"/><circle cx="12" cy="14" r="8" fill="#e84a3c"/><path d="M4.5 12.5q7.5 4 15 0" stroke="#ffe08a" stroke-width="2" fill="none"/><circle cx="9" cy="11" r="1.6" fill="#fff" opacity=".8"/></svg>',
+    tree: '<svg viewBox="0 0 24 24"><path d="M12 2l6 8h-3l5 7H4l5-7H6z" fill="#2e9e5b"/><rect x="10.5" y="17" width="3" height="5" fill="#8a4a12"/><circle cx="12" cy="2.5" r="1.8" fill="#ffc933"/></svg>',
+    heart: '<svg viewBox="0 0 24 24"><path d="M12 21s-8-5-10-10C.6 7.3 3 4 6.5 4c2.2 0 4 1.2 5.5 3 1.5-1.8 3.3-3 5.5-3C21 4 23.4 7.3 22 11c-2 5-10 10-10 10z" fill="#f2557a"/></svg>',
+    cup: '<svg viewBox="0 0 24 24"><path d="M4 8h13v6a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z" fill="#f07b12"/><path d="M17 10h2a2.5 2.5 0 0 1 0 5h-2" stroke="#f07b12" stroke-width="2" fill="none"/><path d="M8 2c-1 1.5 1 2.5 0 4M12 2c-1 1.5 1 2.5 0 4" stroke="#b9a48e" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>',
+    mitten: '<svg viewBox="0 0 24 24"><path d="M7 21V9a5 5 0 0 1 10 0v4l2.2-2.2a1.8 1.8 0 0 1 2.5 2.5L17 18v3z" fill="#e84a3c"/><rect x="6" y="18.5" width="12" height="4" rx="1.5" fill="#fff3c4"/></svg>',
+    bell: '<svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 1 6 6v4l2 4H4l2-4V9a6 6 0 0 1 6-6z" fill="#ffc933" stroke="#c4500a" stroke-width="1.4"/><circle cx="12" cy="19.5" r="2.2" fill="#c4500a"/><path d="M9 2.5h6" stroke="#2e9e5b" stroke-width="2" stroke-linecap="round"/></svg>',
+    snowman: '<svg viewBox="0 0 24 24"><circle cx="12" cy="16" r="6" fill="#fff" stroke="#7da7c9" stroke-width="1.4"/><circle cx="12" cy="7.5" r="4" fill="#fff" stroke="#7da7c9" stroke-width="1.4"/><path d="M12 7.5l3 1" stroke="#f07b12" stroke-width="1.6" stroke-linecap="round"/><circle cx="10.6" cy="6.5" r=".8" fill="#333"/><circle cx="13.2" cy="6.5" r=".8" fill="#333"/><path d="M8.5 11h7" stroke="#e84a3c" stroke-width="2"/></svg>',
+    candy: '<svg viewBox="0 0 24 24"><path d="M9 22V8a4 4 0 0 1 8 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M9 22V8a4 4 0 0 1 8 0" fill="none" stroke="#e84a3c" stroke-width="4" stroke-dasharray="2.5 2.5" stroke-linecap="butt"/></svg>',
+    moon: '<svg viewBox="0 0 24 24"><path d="M15 3a9 9 0 1 0 6 15A8 8 0 0 1 15 3z" fill="#ffd23f" stroke="#c4500a" stroke-width="1.4" stroke-linejoin="round"/><circle cx="20" cy="5" r="1" fill="#c4500a"/></svg>',
+    candle: '<svg viewBox="0 0 24 24"><rect x="8.5" y="10" width="7" height="12" rx="1.5" fill="#f2557a"/><path d="M12 10V7.5" stroke="#5a3a1a" stroke-width="1.4"/><path d="M12 2c2 2.5 2.2 4.4 0 5.6C9.8 6.4 10 4.5 12 2z" fill="#ffb02e"/></svg>'
   };
-  let score = 0, items = [], running = false, last = 0, spawnT = 0, left = TIME, won = false;
+  const back = '<svg viewBox="0 0 24 24"><g stroke="#fff3c4" stroke-width="2" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></g><circle cx="12" cy="12" r="4.5" fill="#fff3c4"/></svg>';
+  const board = document.getElementById('board');
+  const timeEl = document.getElementById('time'), pairsEl = document.getElementById('pairs'), movesEl = document.getElementById('moves');
+  const startBtn = document.getElementById('start'), msg = document.getElementById('gmsg');
+  let first = null, lock = true, found = 0, moves = 0, left = TIME, timer = null, won = false, round = 0, peekT = null;
 
-  const setHud = () => {
-    scoreEl.textContent = `${score} / ${GOAL}`;
+  const hud = () => {
     timeEl.textContent = `${Math.ceil(left)} с`;
     timeEl.classList.toggle('low', left <= 8);
+    pairsEl.textContent = `Пары: ${found} / ${PAIRS}`;
+    movesEl.textContent = `Ходы: ${moves}`;
   };
 
-  const spawn = () => {
-    const r = Math.random();
-    const kind = r < 0.3 ? 'cloud' : r < 0.4 ? 'box' : 'sun';
-    const k = KINDS[kind];
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'fall';
-    b.setAttribute('aria-label', k.label);
-    b.innerHTML = k.icon;
-    b.style.left = Math.random() * (field.clientWidth - 48) + 'px';
-    const speed = 140 + Math.random() * 90 + Math.max(0, score) * 9 + (TIME - left) * 3;
-    const it = { el: b, y: -48, v: kind === 'box' ? speed * 1.35 : speed, pts: k.pts,
-                 drift: (Math.random() - 0.5) * 60, x: 0 };
-    b.style.transform = `translate(0px, ${it.y}px)`;
-    b.addEventListener('pointerdown', (e) => { e.preventDefault(); catchIt(it); });
-    b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') catchIt(it); });
-    field.appendChild(b);
-    items.push(it);
+  const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  const deal = () => {
+    const pick = shuffle(Object.keys(I)).slice(0, PAIRS);
+    const keys = shuffle([...pick, ...pick]);
+    board.innerHTML = keys.map((k, i) =>
+      `<button class="c" type="button" data-k="${k}" data-i="${i}" aria-label="Карточка ${i + 1}"><span class="b">${back}</span><span class="f">${I[k]}</span></button>`).join('');
   };
 
-  const pop = (it) => {
-    const p = document.createElement('span');
-    p.className = 'pop' + (it.pts < 0 ? ' bad' : '');
-    p.textContent = (it.pts > 0 ? '+' : '') + it.pts;
-    p.style.left = (parseFloat(it.el.style.left) + it.x) + 'px';
-    p.style.top = (it.y + 8) + 'px';
-    field.appendChild(p);
-    setTimeout(() => p.remove(), 700);
+  const flip = (c) => {
+    if (lock || c.classList.contains('open') || c.classList.contains('done')) return;
+    c.classList.add('open');
+    if (!first) { first = c; return; }
+    moves++;
+    const a = first; first = null;
+    if (a.dataset.k === c.dataset.k) {
+      a.classList.add('done'); c.classList.add('done');
+      found++; hud();
+      if (found === PAIRS) finish(true);
+    } else {
+      lock = true; hud();
+      a.classList.add('bad'); c.classList.add('bad');
+      const r = round;
+      setTimeout(() => { if (r !== round) return; a.classList.remove('open', 'bad'); c.classList.remove('open', 'bad'); lock = false; }, 650);
+    }
   };
 
-  const catchIt = (it) => {
-    if (!running || it.done) return;
-    it.done = true;
-    score = Math.max(0, Math.min(GOAL, score + it.pts));
-    pop(it);
-    it.el.remove();
-    if (it.pts < 0) { field.classList.remove('shake'); void field.offsetWidth; field.classList.add('shake'); }
-    setHud();
-    if (score >= GOAL) finish(true);
-  };
+  board.addEventListener('click', (e) => { const c = e.target.closest('.c'); if (c) flip(c); });
 
-  const loop = (t) => {
-    if (!running) return;
-    const dt = Math.min(0.05, (t - (last || t)) / 1000);
-    last = t;
-    left = Math.max(0, left - dt);
-    spawnT -= dt;
-    if (spawnT <= 0) { spawn(); spawnT = Math.max(0.28, 0.6 - (TIME - left) * 0.008) + Math.random() * 0.25; }
-    const h = field.clientHeight, w = field.clientWidth;
-    items = items.filter((it) => {
-      if (it.done) return false;
-      it.y += it.v * dt;
-      it.x += it.drift * dt;
-      const bx = parseFloat(it.el.style.left) + it.x;
-      if (bx < 0 || bx > w - 48) it.drift *= -1;
-      it.el.style.transform = `translate(${it.x}px, ${it.y}px)`;
-      if (it.y > h) { it.el.remove(); return false; }
-      return true;
-    });
-    setHud();
-    if (left <= 0) { finish(false); return; }
-    requestAnimationFrame(loop);
+  const burst = () => {
+    const cols = ['#f07b12', '#ffd23f', '#ffffff', '#c4500a', '#2e9e5b', '#f2557a'];
+    for (let i = 0; i < 70; i++) {
+      const s = document.createElement('i');
+      s.className = 'burst';
+      const a = Math.random() * Math.PI * 2, r = 120 + Math.random() * 260;
+      s.style.setProperty('--x', `${Math.cos(a) * r}px`);
+      s.style.setProperty('--y', `${Math.sin(a) * r + 120}px`);
+      s.style.background = cols[i % cols.length];
+      s.style.animationDelay = `${Math.random() * 0.2}s`;
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 2000);
+    }
   };
-
-  const clear = () => { items.forEach((it) => it.el.remove()); items = []; field.querySelectorAll('.win').forEach((n) => n.remove()); };
 
   const finish = (ok) => {
-    running = false;
-    clear();
-    const box = document.createElement('div');
-    box.className = 'win';
+    clearInterval(timer); lock = true;
     if (ok) {
       won = true;
-      box.textContent = 'Ура! Ты поймала все солнышки! ☀';
-      field.appendChild(box);
-      msg.textContent = 'Молодец! Вот как получить подарки:';
-      const g = document.getElementById('gift');
-      g.classList.remove('hidden');
-      g.classList.add('show');
-      setTimeout(() => g.scrollIntoView({ behavior: 'smooth', block: 'center' }), 600);
+      startBtn.classList.add('hidden');
+      msg.textContent = 'Невероятно! Ты справилась с испытанием!';
+      document.getElementById('rstats').textContent = `Время: ${Math.round(TIME - left)} с · Ходов: ${moves}`;
+      const r = document.getElementById('reward');
+      r.classList.remove('hidden'); r.classList.add('show');
+      burst();
+      setTimeout(() => {
+        const g = document.getElementById('gift');
+        g.classList.remove('hidden'); g.classList.add('show');
+      }, 1200);
+      setTimeout(() => r.scrollIntoView({ behavior: 'smooth', block: 'start' }), 400);
     } else {
-      box.innerHTML = '<div><div>Время вышло! Почти получилось ☀</div><button class="play again" type="button">Ещё раз!</button></div>';
-      field.appendChild(box);
-      box.querySelector('button').addEventListener('click', start);
+      board.classList.add('off');
+      msg.textContent = `Время вышло! Найдено пар: ${found} из ${PAIRS}. Не сдавайся, жми «Начать заново»!`;
     }
   };
 
   const start = () => {
     if (won) return;
-    clear();
-    field.querySelectorAll('.play').forEach((n) => n.remove());
-    score = 0; left = TIME; last = 0; spawnT = 0; running = true;
-    setHud();
-    requestAnimationFrame(loop);
+    clearInterval(timer); clearTimeout(peekT); round++;
+    startBtn.textContent = 'Начать заново';
+    board.classList.remove('off');
+    found = 0; moves = 0; left = TIME; first = null; lock = true;
+    deal(); hud();
+    msg.textContent = 'Запоминай!';
+    board.querySelectorAll('.c').forEach((c) => c.classList.add('open'));
+    peekT = setTimeout(() => {
+      board.querySelectorAll('.c').forEach((c) => c.classList.remove('open'));
+      msg.textContent = 'Ищи пары! Время пошло!';
+      lock = false;
+      timer = setInterval(() => { left = Math.max(0, left - 0.1); hud(); if (left <= 0) finish(false); }, 100);
+    }, PEEK);
   };
 
-  document.getElementById('play').addEventListener('click', start);
-  setHud();
+  startBtn.addEventListener('click', start);
+  deal(); hud();
+  board.classList.add('off');
 }
 </script>
 </body>
