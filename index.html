@@ -1,96 +1,297 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>아이게림 님께</title>
+<title>Для Айгерим</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Gaegu:wght@700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#123a2c;--paper:#fffaf2;--ink:#2a2420;--red:#d6453b;--snow:#ffffff;--muted:#6b5f57}
+:root{--sun:#ffc933;--orange:#f07b12;--deep:#c4500a;--ink:#3a2414;--paper:#fff8e8}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--snow);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;display:grid;place-items:center;min-height:100vh;padding:24px 16px}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 30%,#ffd95c 0,var(--sun) 45%,#f9a825 100%);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;display:grid;place-items:center;padding:28px 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.snow i{position:absolute;top:-10px;width:8px;height:8px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
-@keyframes fall{to{transform:translateY(110vh) translateX(30px)}}
-main{position:relative;width:min(100%,420px);text-align:center}
-h1{font-family:Gaegu,cursive;font-weight:700;font-size:40px;line-height:1.05;margin:0 0 6px}
-.sub{margin:0 0 22px;color:#cfe3d6;font-size:15px}
-.env{display:block;width:100%;aspect-ratio:4/3;border:0;padding:0;background:none;cursor:pointer;position:relative}
-.env:focus-visible{outline:3px solid #ffd36b;outline-offset:6px;border-radius:12px}
-.env svg{width:100%;height:100%;display:block;filter:drop-shadow(0 14px 24px rgba(0,0,0,.35))}
-.tap{display:inline-block;margin-top:16px;font-family:Gaegu,cursive;font-size:26px;font-weight:700;color:#ffd36b;animation:pulse 1.6s ease-in-out infinite}
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.sky i{position:absolute;top:-14px;border-radius:2px;opacity:.9;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(112vh) rotate(540deg)}}
+main{position:relative;width:min(100%,440px);text-align:center}
+h1{font-family:Caveat,cursive;font-weight:700;font-size:50px;line-height:1.05;margin:0;color:var(--ink)}
+.sub{margin:4px 0 22px;font-weight:600;color:#6b3d12}
+.sun{width:64px;height:64px;display:block;margin:0 auto 6px;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.env{display:block;width:100%;aspect-ratio:4/3;border:0;padding:0;background:none;cursor:pointer}
+.env:focus-visible{outline:3px solid var(--deep);outline-offset:6px;border-radius:14px}
+.env svg{width:100%;height:100%;display:block;filter:drop-shadow(0 16px 22px rgba(150,70,0,.35));animation:wob 2.4s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(-2deg) translateY(-4px)}}
+.tap{display:inline-block;margin-top:14px;font-family:Caveat,cursive;font-size:34px;font-weight:700;color:var(--deep);animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.08)}}
-.card{display:none;background:var(--paper);color:var(--ink);border-radius:18px;padding:30px 24px 26px;box-shadow:0 18px 40px rgba(0,0,0,.35);border:2px solid var(--red);text-align:center;animation:open .7s ease-out}
+.card{display:none;background:var(--paper);border-radius:22px;padding:30px 24px 26px;box-shadow:0 20px 44px rgba(150,70,0,.35);border:3px solid var(--orange);text-align:left;animation:open .7s ease-out}
 .card.on{display:block}
-@keyframes open{from{opacity:0;transform:translateY(24px) scale(.94)}}
-.card h2{font-family:Gaegu,cursive;font-size:36px;line-height:1.05;margin:0 0 4px;color:var(--red)}
-.to{font-family:Gaegu,cursive;font-size:22px;margin:0 0 18px;color:var(--muted)}
-.ko{font-family:Gaegu,cursive;font-weight:700;font-size:25px;line-height:1.35;margin:0}
-.ko span{display:block}
-.sign{font-family:Gaegu,cursive;font-weight:700;font-size:24px;color:var(--red);margin:18px 0 0}
-details{margin-top:20px;text-align:left;border-top:1px dashed #cdbfb2;padding-top:14px}
-summary{cursor:pointer;font-weight:600;color:var(--muted);min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px}
-details p{margin:8px 0 0;font-size:16px;line-height:1.55}
-.ru{font-style:italic}
+@keyframes open{from{opacity:0;transform:translateY(26px) scale(.94)}}
+.card h2{font-family:Caveat,cursive;font-size:40px;line-height:1.05;margin:0 0 14px;color:var(--deep);text-align:center}
+.card p{margin:0 0 12px}
+.gift{margin:20px 0 16px;background:#ffe9b0;border:2px dashed var(--orange);border-radius:16px;padding:16px 18px;text-align:center}
+.gift h3{margin:0 0 6px;font-size:18px;color:var(--deep)}
+.gift p{margin:0}
+.code{display:inline-block;margin:10px 0 6px;padding:6px 18px;border-radius:999px;background:var(--orange);color:#fff;font-family:Gaegu,cursive;font-size:30px;line-height:1.2}
+.sign{font-family:Caveat,cursive;font-size:32px;font-weight:700;color:var(--deep);text-align:right;margin:14px 0 0}
+.ps{font-size:15px;color:#6b4a2e;margin:6px 0 0;text-align:right}
 .hidden{display:none}
+body{padding-top:96px}
+.garland{position:absolute;top:0;left:0;width:100%;height:78px;pointer-events:none;z-index:2}
+.garland svg{width:100%;height:100%;display:block}
+.bulb{animation:glow 1.4s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.35}to{opacity:1}}
+#closed{position:relative}
+.spark{position:absolute;width:24px;height:24px;fill:#fff;filter:drop-shadow(0 0 3px #e8650a);animation:tw 2s ease-in-out infinite}
+@keyframes tw{0%,100%{transform:scale(.4) rotate(0);opacity:.3}50%{transform:scale(1) rotate(45deg);opacity:1}}
+.orn{position:absolute;top:8px;z-index:2;width:34px;animation:sway 3s ease-in-out infinite;transform-origin:50% 0}
+@keyframes sway{50%{transform:rotate(8deg)}}
+.card{position:relative}
+.card .cs{position:absolute;width:26px;height:26px;fill:var(--orange);animation:tw 2.4s ease-in-out infinite}
+.ribbon{display:flex;justify-content:center;gap:10px;margin:-6px 0 12px}
+.ribbon svg{width:22px;height:22px}
+.gift h3 svg{width:20px;height:20px;vertical-align:-3px;margin:0 6px}
+.game{margin:20px 0 16px;text-align:center}
+.game h3{margin:0 0 6px;font-family:Caveat,cursive;font-size:30px;line-height:1.1;color:var(--deep)}
+.game p{margin:0 0 12px;font-size:16px}
+.field{position:relative;height:320px;border-radius:18px;overflow:hidden;background:linear-gradient(#ffe9b0,#ffd36b);border:2px solid var(--orange);touch-action:manipulation;user-select:none}
+.score{position:absolute;top:8px;right:10px;z-index:2;background:#fff8e8;border-radius:999px;padding:2px 12px;font-weight:700;color:var(--deep)}
+.play{position:absolute;inset:0;margin:auto;width:170px;height:56px;border:0;border-radius:999px;background:var(--orange);color:#fff;font:700 22px Nunito,sans-serif;cursor:pointer;box-shadow:0 6px 0 var(--deep)}
+.play:active{transform:translateY(3px);box-shadow:0 3px 0 var(--deep)}
+.play:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.fall{position:absolute;top:0;width:48px;height:48px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fall svg{width:100%;height:100%;display:block;pointer-events:none}
+.time{position:absolute;top:8px;left:10px;z-index:2;background:#fff8e8;border-radius:999px;padding:2px 12px;font-weight:700;color:var(--ink)}
+.time.low{background:#c4500a;color:#fff}
+.pop.bad{color:#4f5b69}
+.shake{animation:shk .3s}
+@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.win .again{position:static;margin:14px auto 0;display:block}
+.pop{position:absolute;z-index:3;font:700 22px Nunito,sans-serif;color:var(--deep);pointer-events:none;animation:up .7s ease-out forwards}
+@keyframes up{to{transform:translateY(-40px);opacity:0}}
+.win{position:absolute;inset:0;display:grid;place-items:center;padding:20px;font-family:Caveat,cursive;font-size:34px;line-height:1.1;color:var(--deep)}
+.gift.show{display:block;animation:open .7s ease-out}
 </style>
-<div class="snow" id="snow" aria-hidden="true"></div>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<div class="garland" id="garland" aria-hidden="true"></div>
+    <svg class="orn" style="left:16px" viewBox="0 0 34 150" aria-hidden="true"><path d="M17 0V108" stroke="#8a5a2b" stroke-width="1.5"/><rect x="12" y="104" width="10" height="8" rx="2" fill="#c4500a"/><circle cx="17" cy="128" r="17" fill="#f07b12"/><path d="M4 124 q13 8 26 0" stroke="#fff3c4" stroke-width="3" fill="none"/><circle cx="11" cy="121" r="3" fill="#fff" opacity=".7"/></svg>
+    <svg class="orn" style="right:16px;animation-delay:-1.5s" viewBox="0 0 34 120" aria-hidden="true"><path d="M17 0V78" stroke="#8a5a2b" stroke-width="1.5"/><rect x="12" y="74" width="10" height="8" rx="2" fill="#c4500a"/><circle cx="17" cy="98" r="17" fill="#ffe08a"/><path d="M4 94 q13 8 26 0" stroke="#e8650a" stroke-width="3" fill="none"/><circle cx="11" cy="91" r="3" fill="#fff" opacity=".8"/></svg>
 <main>
   <section id="closed">
-    <h1>아이게림 님께 ♡</h1>
-    <p class="sub">Для Айгерим — письмо от тайного ангела</p>
-    <button class="env" id="env" type="button" aria-label="편지를 열기 — открыть письмо">
+    <svg class="spark" style="left:6%;top:150px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+    <svg class="spark" style="right:8%;top:120px;animation-delay:-.7s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+    <svg class="spark" style="left:2%;bottom:90px;animation-delay:-1.2s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+    <svg class="spark" style="right:3%;bottom:70px;animation-delay:-.3s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+    <svg class="spark" style="left:22%;top:4px;animation-delay:-1.6s;width:16px;height:16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+    <svg class="spark" style="right:22%;top:10px;animation-delay:-.9s;width:16px;height:16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+    <svg class="sun" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#f07b12" stroke-width="6" stroke-linecap="round"><path d="M50 6v12M50 82v12M6 50h12M82 50h12M19 19l8 8M73 73l8 8M81 19l-8 8M27 73l-8 8"/></g><circle cx="50" cy="50" r="22" fill="#fff3c4" stroke="#f07b12" stroke-width="5"/></svg>
+    <h1>Для Айгерим ♡</h1>
+    <p class="sub">Письмо от тайного ангела</p>
+    <button class="env" id="env" type="button" aria-label="Открыть письмо">
       <svg viewBox="0 0 400 300" aria-hidden="true">
-        <rect x="10" y="40" width="380" height="250" rx="16" fill="#fffaf2"/>
-        <path d="M10 56 L200 190 L390 56" fill="none" stroke="#e3d6c8" stroke-width="3"/>
-        <path d="M10 280 L160 160 M390 280 L240 160" stroke="#e3d6c8" stroke-width="3"/>
-        <path d="M26 40 H374 Q390 40 382 52 L208 176 Q200 182 192 176 L18 52 Q10 40 26 40 Z" fill="#f3e9dc"/>
-        <circle cx="200" cy="170" r="30" fill="#d6453b"/>
-        <path d="M200 186 s-14-9-14-19c0-6 5-10 9-10 2.5 0 4 1.3 5 3 1-1.7 2.5-3 5-3 4 0 9 4 9 10 0 10-14 19-14 19z" fill="#fffaf2"/>
-        <path d="M300 230 l8 14 M308 230 l-8 14 M296 237 h16" stroke="#9db8a8" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M80 240 l8 14 M88 240 l-8 14 M76 247 h16" stroke="#9db8a8" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="10" y="40" width="380" height="250" rx="16" fill="#fff8e8"/>
+        <path d="M10 280 L160 160 M390 280 L240 160" stroke="#f3d9a6" stroke-width="3"/>
+        <path d="M26 40 H374 Q390 40 382 52 L208 176 Q200 182 192 176 L18 52 Q10 40 26 40 Z" fill="#ffe3a3"/>
+        <path d="M200 40 V290" stroke="#f07b12" stroke-width="14" opacity=".9"/>
+        <path d="M10 165 H390" stroke="#f07b12" stroke-width="14" opacity=".9"/>
+        <path d="M200 160 C170 120 130 128 146 152 C156 166 184 166 200 160 Z" fill="#c4500a"/>
+        <path d="M200 160 C230 120 270 128 254 152 C244 166 216 166 200 160 Z" fill="#c4500a"/>
+        <circle cx="200" cy="162" r="13" fill="#e8650a"/>
+        <path d="M70 230 l6 12 M76 230 l-6 12 M66 236 h14" stroke="#f9a825" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M318 226 l6 12 M324 226 l-6 12 M314 232 h14" stroke="#f9a825" stroke-width="2.5" stroke-linecap="round"/>
       </svg>
     </button>
-    <span class="tap">열어 보세요!</span>
+    <span class="tap">Открой!</span>
   </section>
 
   <article class="card" id="card">
-    <h2>메리 크리스마스!</h2>
-    <p class="to">아이게림 님께</p>
-    <p class="ko">
-      <span>아이게림 님은</span>
-      <span>항상 밝고 친절해요.</span>
-      <span style="margin-top:12px">새해 복 많이 받으세요!</span>
-      <span>꿈이 꼭 이루어지길 바라요.</span>
-      <span style="margin-top:12px">한국어 공부 화이팅!</span>
-    </p>
-    <p class="sign">— 비밀 천사 ♡</p>
-    <details>
-      <summary>Перевод на русский</summary>
-      <p class="ru">С Рождеством, Айгерим!<br>Ты всегда светлая и добрая.<br>С Новым годом! Пусть твои мечты обязательно сбудутся.<br>Удачи в изучении корейского!<br>— Твой тайный ангел ♡</p>
-    </details>
+    <svg class="cs" style="left:-12px;top:-12px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+    <svg class="cs" style="right:-12px;top:-12px;animation-delay:-1s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+    <svg class="cs" style="left:-12px;bottom:-12px;animation-delay:-1.6s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+    <svg class="cs" style="right:-12px;bottom:-12px;animation-delay:-.5s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+    <div class="ribbon" id="ribbon" aria-hidden="true"></div>
+    <h2>С наступающим, Айгерим!</h2>
+    <p>Вот и подошла к концу наша неделя тайного Санты. Надеюсь, тебе понравились загадки, квест, пазл и все маленькие сюрпризы. Мне было очень приятно придумывать их для тебя.</p>
+    <p>Ты как маленькое солнышко: стоит тебе улыбнуться, и даже в самый холодный зимний день становится теплее и светлее. С тобой легко и весело, и без твоего света наш курс был бы совсем другим.</p>
+    <p>Поэтому и подарки у тебя солнечного цвета, под стать тебе ☀</p>
+    <p>Пусть новый год принесёт тебе много радости, удачи и сил, а корейский даётся всё легче!</p>
+
+    <div class="game" id="game">
+      <h3>Мини-игра: поймай солнышки!</h3>
+      <p id="gmsg">Чтобы узнать, как получить подарки, набери <b>15 очков за 30 секунд</b>. Солнышко +1, подарок +2 (он падает быстрее!), а тучки не трогай: −2.</p>
+      <div class="field" id="field">
+        <div class="time" id="time">30 с</div>
+        <div class="score" id="score" aria-live="polite">0 / 15</div>
+        <button class="play" id="play" type="button">Играть!</button>
+      </div>
+    </div>
+
+    <div class="gift hidden" id="gift">
+      <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2" fill="#f07b12"/><rect x="2" y="6" width="20" height="4" rx="1.5" fill="#c4500a"/><path d="M12 6v15" stroke="#ffe08a" stroke-width="2.5"/><path d="M12 6c-2-4-7-4-6-1s6 1 6 1zm0 0c2-4 7-4 6-1s-6 1-6 1z" fill="#c4500a"/></svg>Как получить подарки<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2" fill="#f07b12"/><rect x="2" y="6" width="20" height="4" rx="1.5" fill="#c4500a"/><path d="M12 6v15" stroke="#ffe08a" stroke-width="2.5"/><path d="M12 6c-2-4-7-4-6-1s6 1 6 1zm0 0c2-4 7-4 6-1s-6 1-6 1z" fill="#c4500a"/></svg></h3>
+      <p>Подойди к <b>Бегимай</b> и скажи ей кодовую фразу:</p>
+      <span class="code">메리 크리스마스!</span>
+      <p>Она отдаст тебе твои подарки.</p>
+    </div>
+
+    <p class="sign">Твой тайный ангел ♡</p>
+    <p class="ps">P.S. 한국어 공부 화이팅!</p>
   </article>
 </main>
 <script>
 {
-  const snow = document.getElementById('snow');
-  snow.innerHTML = Array.from({length: 28}, () => {
-    const s = 4 + Math.random() * 6;
-    return `<i style="left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${6+Math.random()*8}s;animation-delay:-${Math.random()*10}s"></i>`;
+  const sky = document.getElementById('sky');
+  const cols = ['#ffffff', '#f07b12', '#ffe08a', '#e8650a', '#fff3c4'];
+  sky.innerHTML = Array.from({length: 34}, (_, i) => {
+    const w = 5 + Math.random() * 6, h = w * (Math.random() < .5 ? 1 : 1.8);
+    return `<i style="left:${Math.random()*100}%;width:${w}px;height:${h}px;background:${cols[i % cols.length]};animation-duration:${6+Math.random()*7}s;animation-delay:-${Math.random()*10}s"></i>`;
   }).join('');
-  const open = () => {
+  const bulbCols = ['#e8650a', '#ffe08a', '#ffffff', '#c4500a', '#ffd23f'];
+  const pts = [];
+  for (let k = 0; k < 4; k++) for (const t of [.25, .5, .75]) {
+    const x0 = k * 100, x = x0 + 100 * t;
+    const y = (1-t)**2 * 10 + 2*t*(1-t) * 40 + t*t * 10;
+    pts.push([x, y]);
+  }
+  const wire = 'M0 10 Q50 40 100 10 Q150 40 200 10 Q250 40 300 10 Q350 40 400 10';
+  const bulbs = pts.map(([x, y], i) =>
+    `<g transform="translate(${x} ${y}) rotate(${i % 2 ? 12 : -12})"><rect x="-3" y="0" width="6" height="6" rx="1" fill="#6b3d12"/><ellipse class="bulb" style="animation-delay:-${(i*0.37)%1.4}s" cx="0" cy="13" rx="6" ry="9" fill="${bulbCols[i % bulbCols.length]}"/></g>`).join('');
+  document.getElementById('garland').innerHTML =
+    `<svg viewBox="0 0 400 70" preserveAspectRatio="xMidYMin meet"><path d="${wire}" fill="none" stroke="#6b3d12" stroke-width="1.6"/>${bulbs}</svg>`;
+  const sun = '<svg viewBox="0 0 24 24"><g stroke="#f07b12" stroke-width="2" stroke-linecap="round"><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M19.8 4.2l-2.1 2.1M6.3 17.7l-2.1 2.1"/></g><circle cx="12" cy="12" r="5" fill="#ffe08a" stroke="#f07b12" stroke-width="1.6"/></svg>';
+  const star = '<svg viewBox="0 0 24 24"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z" fill="#f9a825"/></svg>';
+  document.getElementById('ribbon').innerHTML = [star, sun, star, sun, star].join('');
+  document.getElementById('env').addEventListener('click', () => {
     document.getElementById('closed').classList.add('hidden');
     document.getElementById('card').classList.add('on');
+    window.scrollTo(0, 0);
+  });
+
+  // Мини-игра «Поймай солнышки» — сложная версия
+  const GOAL = 15, TIME = 30;
+  const field = document.getElementById('field');
+  const scoreEl = document.getElementById('score');
+  const timeEl = document.getElementById('time');
+  const msg = document.getElementById('gmsg');
+  const sunIcon = '<svg viewBox="0 0 24 24"><g stroke="#e8650a" stroke-width="2" stroke-linecap="round"><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M19.8 4.2l-2.1 2.1M6.3 17.7l-2.1 2.1"/></g><circle cx="12" cy="12" r="5.5" fill="#fff3c4" stroke="#e8650a" stroke-width="1.8"/></svg>';
+  const boxIcon = '<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2" fill="#f07b12"/><rect x="2" y="6" width="20" height="4" rx="1.5" fill="#c4500a"/><path d="M12 6v15" stroke="#ffe08a" stroke-width="2.5"/><path d="M12 6c-2-4-7-4-6-1s6 1 6 1zm0 0c2-4 7-4 6-1s-6 1-6 1z" fill="#c4500a"/></svg>';
+  const cloudIcon = '<svg viewBox="0 0 24 24"><path d="M7 19h11a4.5 4.5 0 0 0 .6-9 6 6 0 0 0-11.4 1.4A3.8 3.8 0 0 0 7 19z" fill="#7d8a99" stroke="#4f5b69" stroke-width="1.4"/><path d="M9 21l-1 2M13 21l-1 2M17 21l-1 2" stroke="#4f5b69" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  const KINDS = {
+    sun:   { icon: sunIcon,   pts: 1,  label: 'Солнышко, плюс 1' },
+    box:   { icon: boxIcon,   pts: 2,  label: 'Подарок, плюс 2' },
+    cloud: { icon: cloudIcon, pts: -2, label: 'Тучка, минус 2' }
   };
-  document.getElementById('env').addEventListener('click', open);
+  let score = 0, items = [], running = false, last = 0, spawnT = 0, left = TIME, won = false;
+
+  const setHud = () => {
+    scoreEl.textContent = `${score} / ${GOAL}`;
+    timeEl.textContent = `${Math.ceil(left)} с`;
+    timeEl.classList.toggle('low', left <= 8);
+  };
+
+  const spawn = () => {
+    const r = Math.random();
+    const kind = r < 0.3 ? 'cloud' : r < 0.4 ? 'box' : 'sun';
+    const k = KINDS[kind];
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'fall';
+    b.setAttribute('aria-label', k.label);
+    b.innerHTML = k.icon;
+    b.style.left = Math.random() * (field.clientWidth - 48) + 'px';
+    const speed = 140 + Math.random() * 90 + Math.max(0, score) * 9 + (TIME - left) * 3;
+    const it = { el: b, y: -48, v: kind === 'box' ? speed * 1.35 : speed, pts: k.pts,
+                 drift: (Math.random() - 0.5) * 60, x: 0 };
+    b.style.transform = `translate(0px, ${it.y}px)`;
+    b.addEventListener('pointerdown', (e) => { e.preventDefault(); catchIt(it); });
+    b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') catchIt(it); });
+    field.appendChild(b);
+    items.push(it);
+  };
+
+  const pop = (it) => {
+    const p = document.createElement('span');
+    p.className = 'pop' + (it.pts < 0 ? ' bad' : '');
+    p.textContent = (it.pts > 0 ? '+' : '') + it.pts;
+    p.style.left = (parseFloat(it.el.style.left) + it.x) + 'px';
+    p.style.top = (it.y + 8) + 'px';
+    field.appendChild(p);
+    setTimeout(() => p.remove(), 700);
+  };
+
+  const catchIt = (it) => {
+    if (!running || it.done) return;
+    it.done = true;
+    score = Math.max(0, Math.min(GOAL, score + it.pts));
+    pop(it);
+    it.el.remove();
+    if (it.pts < 0) { field.classList.remove('shake'); void field.offsetWidth; field.classList.add('shake'); }
+    setHud();
+    if (score >= GOAL) finish(true);
+  };
+
+  const loop = (t) => {
+    if (!running) return;
+    const dt = Math.min(0.05, (t - (last || t)) / 1000);
+    last = t;
+    left = Math.max(0, left - dt);
+    spawnT -= dt;
+    if (spawnT <= 0) { spawn(); spawnT = Math.max(0.28, 0.6 - (TIME - left) * 0.008) + Math.random() * 0.25; }
+    const h = field.clientHeight, w = field.clientWidth;
+    items = items.filter((it) => {
+      if (it.done) return false;
+      it.y += it.v * dt;
+      it.x += it.drift * dt;
+      const bx = parseFloat(it.el.style.left) + it.x;
+      if (bx < 0 || bx > w - 48) it.drift *= -1;
+      it.el.style.transform = `translate(${it.x}px, ${it.y}px)`;
+      if (it.y > h) { it.el.remove(); return false; }
+      return true;
+    });
+    setHud();
+    if (left <= 0) { finish(false); return; }
+    requestAnimationFrame(loop);
+  };
+
+  const clear = () => { items.forEach((it) => it.el.remove()); items = []; field.querySelectorAll('.win').forEach((n) => n.remove()); };
+
+  const finish = (ok) => {
+    running = false;
+    clear();
+    const box = document.createElement('div');
+    box.className = 'win';
+    if (ok) {
+      won = true;
+      box.textContent = 'Ура! Ты поймала все солнышки! ☀';
+      field.appendChild(box);
+      msg.textContent = 'Молодец! Вот как получить подарки:';
+      const g = document.getElementById('gift');
+      g.classList.remove('hidden');
+      g.classList.add('show');
+      setTimeout(() => g.scrollIntoView({ behavior: 'smooth', block: 'center' }), 600);
+    } else {
+      box.innerHTML = '<div><div>Время вышло! Почти получилось ☀</div><button class="play again" type="button">Ещё раз!</button></div>';
+      field.appendChild(box);
+      box.querySelector('button').addEventListener('click', start);
+    }
+  };
+
+  const start = () => {
+    if (won) return;
+    clear();
+    field.querySelectorAll('.play').forEach((n) => n.remove());
+    score = 0; left = TIME; last = 0; spawnT = 0; running = true;
+    setHud();
+    requestAnimationFrame(loop);
+  };
+
+  document.getElementById('play').addEventListener('click', start);
+  setHud();
 }
 </script>
 </body>
